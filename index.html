@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Very Serious Question 😒</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#f857a6,#ff5858);
+    text-align: center;
+    padding: 40px;
+    color: white;
+  }
+
+  .card {
+    background: rgba(0,0,0,0.3);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 400px;
+    margin: auto;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    margin: 20px 0;
+  }
+
+  .number {
+    font-size: 26px;
+    font-weight: bold;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>On a scale of 1–10…<br>How much do you HATE Tamim? 😒</h1>
+
+  <div class="number" id="value">1</div>
+  <input type="range" min="1" max="10" value="1" id="slider">
+
+  <button onclick="submitAnswer()">Submit 😌</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+const slider = document.getElementById("slider");
+const value = document.getElementById("value");
+
+slider.oninput = function() {
+  if (this.value > 6) {
+    this.value = 6;
+  }
+  value.innerText = this.value;
+};
+
+function submitAnswer() {
+  const score = parseInt(slider.value);
+  let message = "";
+
+  if (score <= 3) {
+    message = "😏 That’s not hate. That’s attachment.";
+  } else if (score <= 6) {
+    message = "😂 You’re pretending. Feelings detected.";
+  } else {
+    message = "Error: Hate level invalid 💖";
+  }
+
+  document.getElementById("result").innerText = message;
+
+  // Send to Formspree
+  fetch("https://formspree.io/f/xnjbnjgp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: "How much do you hate Tamim?",
+      rating: score
+    })
+  });
+}
+</script>
+
+</body>
+</html>
